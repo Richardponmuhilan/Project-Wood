@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Yahweh Kitchens & Interiors — editorial design tokens
+   Fonts (Playfair Display, Manrope) are loaded in index.html.
+------------------------------------------------------------------- */
+:root {
+  --color-ivory: #f5f2ec;
+  --color-sand: #e9e2d7;
+  --color-ink: #242321;
+  --color-stone: #77736d;
+  --color-mist: #b8b2a8;
+  --color-bronze: #a77b57;
+  --color-bronze-dark: #8e6544;
+  --hairline: rgba(36, 35, 33, 0.12);
+  --hairline-dark: rgba(245, 242, 236, 0.14);
+  --nav-height: 72px;
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-height: 84px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory font-sans font-normal text-ink antialiased;
+    font-feature-settings: 'kern', 'liga';
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal tracking-display;
+  }
+
+  ::selection {
+    background: rgba(167, 123, 87, 0.28);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+
+  img {
+    @apply select-none;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-5 md:px-10 lg:px-14;
+  }
+
+  .section-y {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .eyebrow {
+    @apply font-sans text-xs font-medium uppercase tracking-eyebrow;
+  }
+
+  .hairline {
+    border-color: var(--hairline);
+  }
+
+  .hairline-dark {
+    border-color: var(--hairline-dark);
+  }
+
+  .display-xl {
+    @apply font-display text-[2.6rem] leading-[1.06] tracking-display xs:text-[2.9rem] sm:text-6xl lg:text-[5.25rem] lg:leading-[1.04];
+  }
+
+  .display-lg {
+    @apply font-display text-[2.15rem] leading-[1.12] tracking-display sm:text-5xl lg:text-[3.6rem] lg:leading-[1.1];
+  }
+
+  .display-md {
+    @apply font-display text-[1.9rem] leading-[1.15] tracking-display sm:text-4xl lg:text-[2.75rem];
+  }
+
+  .body-lg {
+    @apply text-[1.02rem] font-light leading-[1.8] md:text-[1.1rem];
+  }
+
+  .field-input {
+    @apply block min-h-[48px] w-full rounded-none border-0 border-b bg-transparent px-0 py-3 text-[0.98rem] text-ink placeholder:text-stone/60 transition-colors duration-300 focus:border-bronze focus:outline-none focus:ring-0 focus-visible:outline-none;
+    border-bottom-color: rgba(36, 35, 33, 0.22);
+  }
+
+  .field-input[aria-invalid='true'] {
+    border-bottom-color: theme('colors.rust');
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .scroll-mt-nav {
+    scroll-margin-top: calc(var(--nav-height) + 72px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
