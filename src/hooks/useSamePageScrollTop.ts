@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 
+/** "/Project-Wood/" and "/Project-Wood" (or "/about/" and "/about") are the same page. */
+const normalisePath = (path: string) => path.replace(/\/+$/, '') || '/';
+
 /**
  * Clicking a link to the page you are already on (logo or "Home" on the Home
  * page, "Services" on Services, footer links…) does not change the route, so
@@ -22,7 +25,10 @@ export function useSamePageScrollTop() {
       const url = new URL(anchor.href, window.location.href);
       const here = window.location;
       const samePage =
-        url.origin === here.origin && url.pathname === here.pathname && url.search === here.search && !url.hash;
+        url.origin === here.origin &&
+        normalisePath(url.pathname) === normalisePath(here.pathname) &&
+        url.search === here.search &&
+        !url.hash;
       if (!samePage) return;
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

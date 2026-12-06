@@ -26,6 +26,8 @@ const PageFallback = () => <div aria-busy="true" className="min-h-screen bg-ivor
 
 export default function App() {
   const location = useLocation();
+  // "/about/" (served from about/index.html on static hosts) and "/about" are the same page.
+  const pageKey = location.pathname.replace(/\/+$/, '') || '/';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -33,7 +35,7 @@ export default function App() {
         {/* Scroll restoration: reset to top once the outgoing page has faded out.
             Hash targets (e.g. /services#modular-kitchens) are handled by the page itself. */}
         <AnimatePresence mode="wait" initial={false} onExitComplete={() => window.scrollTo(0, 0)}>
-          <Routes location={location} key={location.pathname}>
+          <Routes location={location} key={pageKey}>
             {routes.map((route) => (
               <Route
                 key={route.path}

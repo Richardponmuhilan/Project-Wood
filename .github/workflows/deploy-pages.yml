@@ -33,8 +33,14 @@ jobs:
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
 
-      - name: Add SPA fallback for deep links
+      - name: Add per-route entry points and SPA fallback
+        # Each page gets its own index.html so /about, /services … return HTTP 200
+        # (GitHub Pages redirects /about to /about/). 404.html covers anything else.
         run: |
+          for route in about services projects contact; do
+            mkdir -p "dist/$route"
+            cp dist/index.html "dist/$route/index.html"
+          done
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
 
