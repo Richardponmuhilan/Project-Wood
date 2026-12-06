@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 100" width="436" height="100" role="img" aria-labelledby="t-d" shape-rendering="geometricPrecision">
+  <title id="t-d">Yahweh Kitchens &amp; Interiors</title>
+  <defs>
+    <clipPath id="band-d"><rect x="0" y="22" width="436" height="56"/></clipPath>
+    <clipPath id="inline-d"><rect x="0" y="27" width="436" height="46"/></clipPath>
+  </defs>
+  <rect x="1.5" y="1.5" width="433" height="97" fill="none" stroke="#242321" stroke-width="3"/>
+  <g clip-path="url(#band-d)" fill="none" stroke="#242321" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt">
+    <path d="M33.5 14 L56 48 L78.5 14 M56 48 V86"/>
+    <path d="M88 86 L114 18 L140 86"/>
+    <path d="M161.5 12 V88 M199.5 12 V88 M161.5 50 H199.5"/>
+    <path d="M222 12 L237 84 L252 32 L267 84 L282 12"/>
+    <path d="M304 12 V88 M298 28 H342 M304 50 H336 M298 72 H342"/>
+    <path d="M360 12 V88 M398 12 V88 M360 50 H398"/>
+  </g>
+  <g clip-path="url(#inline-d)" fill="none" stroke="#A77B57" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10">
+    <path d="M33.5 14 L56 48 L78.5 14 M56 48 V86"/>
+    <path d="M88 86 L114 18 L140 86"/>
+    <path d="M161.5 12 V88 M199.5 12 V88 M161.5 50 H199.5"/>
+    <path d="M222 12 L237 84 L252 32 L267 84 L282 12"/>
+    <path d="M304 27 V73 M304 28 H337 M304 50 H331 M304 72 H337"/>
+    <path d="M360 12 V88 M398 12 V88 M360 50 H398"/>
+  </g>
+  <text x="114" y="90" text-anchor="middle" fill="#A77B57" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="2.2">DESIGNS</text>
+</svg>
